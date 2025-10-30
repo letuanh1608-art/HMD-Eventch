@@ -1,0 +1,241 @@
+<!DOCTYPE html> 
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S</title>
+  <style>
+    :root {
+      --navy: #002853;
+      --gold: #ffde00;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; transition: all 0.6s ease; }
+
+    body {
+      margin: 0;
+      font-family: "Montserrat", sans-serif;
+      background-color: var(--white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    section, header {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .active { opacity: 1; transform: translateY(0); }
+
+    header {
+      background: linear-gradient(rgba(0, 40, 83, 0.7), rgba(0, 40, 83, 0.7)),
+        url('https://i.pinimg.com/736x/9d/83/49/9d8349a22411893066214dafa297d600.jpg') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: 100px 20px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    header h1 { font-size: 1.8rem; font-weight: 600; margin-bottom: 20px; }
+
+    .cta-button {
+      display: inline-block;
+      background-color: var(--gold);
+      color: var(--navy);
+      padding: 12px 30px;
+      font-weight: 600;
+      border-radius: 30px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .cta-button:hover { background-color: #e5ca00; transform: scale(1.05); }
+
+    section {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    section.active { display: block; }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .invitation, .thankyou {
+      background-color: #f8f9fb;
+      border-left: 5px solid var(--gold);
+      padding: 20px 30px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 700px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 30px;
+      background-color: #f5f7fa;
+      transition: opacity 0.8s ease;
+    }
+
+    footer {
+      background-color: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 30px 10px;
+      font-size: 0.9rem;
+    }
+
+    .petal {
+      position: fixed;
+      top: -50px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--gold);
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall 6s linear infinite;
+      z-index: 50;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    #thankyou {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+      display: none;
+      text-align: center;
+    }
+
+    #thankyou.active { opacity: 1; transform: translateY(0); }
+
+    .thankyou p { font-size: 1.1rem; color: #002853; line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.3rem; }
+      iframe { height: 800px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="intro" class="active">
+    <h1>🔔 HOLA, BẠN NHẬN ĐƯỢC 1 THÔNG BÁO TỪ SÀN CHỨNG KHOÁN HMD</h1>
+    <p><strong>⏳ ĐẾM NGƯỢC THỜI GIAN HOÀN LẠI SEED CAPITAL ⏳</strong></p>
+    <div class="cta-button" id="startBtn">Xem lời mời</div>
+  </header>
+
+  <section id="invitation">
+    <h2>Lời mời tham dự</h2>
+    <div class="invitation">
+      <p>Kính gửi các nhà đầu tư, đây là thông báo từ sàn chứng khoán <strong>HMD mã 1911</strong>.
+        Bắt đầu từ ngày <strong>17/11/2025</strong>, quỹ đầu tư thông tin phi lợi nhuận mã 25 sẽ thực hiện hoàn lại seed capital dành cho các nhà đầu tư trong quý cuối của năm 2025.</p>
+
+      <ul>
+        <li>📄 <strong>Xác nhận thông tin tham gia:</strong> Mã xác nhận <b>"19-11-25"</b>.</li>
+        <li>🕒 <strong>Thời gian xử lý:</strong> 18:00–20:30 ngày 17/11 tại Lab 2, VTC Academy Trung Kính & 18:00–20:30 ngày 19/11 tại Dreamers - The Living Co.</li>
+        <li>📧 <strong>Xác nhận hoàn vốn:</strong> Sau khi hoàn tất, ảnh và thông tin của quý sau sẽ được gửi chuyên viên hỗ trợ gửi và tư vấn thêm tới quý vị.</li>
+        <li>📞 <strong>Hỗ trợ:</strong> Hotline 0812.056.986 | Email letuanh1608@gmail.com</li>
+      </ul>
+
+      <h3>⭐ Chi tiết sự kiện</h3>
+      <ul>
+        <li>🔶 18:00 - 20:30 | 17/11/2025 | Lab 2, VTC Academy Trung Kính, Hà Nội</li>
+        <li>🔶 18:00 - 20:30 | 19/11/2025 | Dreamers - the Living Co.</li>
+      </ul>
+
+      <h3>🔈 Lưu ý</h3>
+      <ul>
+        <li>Trang phục chỉnh tề, bảnh bao.</li>
+        <li>Thời gian có thể lệch 30 phút.</li>
+        <li>Quỹ chỉ hoàn 1 lần duy nhất.</li>
+      </ul>
+
+      <h2>Xác nhận tham dự</h2>
+      <iframe id="googleForm" 
+        src="https://docs.google.com/forms/d/e/1FAIpQLSeqS0TFo17hXbv0iXjg34JT0M9uu9HXUsz2lv3H8NCREiPk8Q/viewform?usp=dialog">
+        Đang tải…
+      </iframe>
+
+      <!-- CTA XÁC NHẬN mới -->
+      <div style="text-align:center; margin-top:30px;">
+        <div class="cta-button" id="confirmBtn">XÁC NHẬN</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="thankyou">
+    <h2>🎉 Lời cảm ơn</h2>
+    <div class="thankyou">
+      <p>Cảm ơn bạn đã xác nhận tham dự sự kiện của HMD. Sự hiện diện của bạn là nguồn động lực to lớn để chúng tôi không ngừng hoàn thiện và phát triển. Hãy cùng nhau tạo nên một cộng đồng đầu tư vững mạnh, thịnh vượng và đầy cảm hứng!
+Chúng tôi trân trọng cảm ơn sự tin tưởng và đồng hành của quý nhà đầu tư. HMD cam kết tiếp tục mang đến những giải pháp đầu tư minh bạch, hiệu quả và bền vững trong thời gian tới.<br>
+      Thông tin chi tiết và hướng dẫn tiếp theo sẽ được chuyên viên gửi tới quý vị trong thời gian sớm nhất.</p>
+      <p><strong>Trân trọng,<br>Ban điều hành sàn chứng khoán HMD</strong></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Sàn chứng khoán HMD | Mã 1911 | Liên hệ: letuanh1608@gmail.com
+  </footer>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const invitation = document.getElementById("invitation");
+    const thankyou = document.getElementById("thankyou");
+    const startBtn = document.getElementById("startBtn");
+    const confirmBtn = document.getElementById("confirmBtn");
+
+    startBtn.addEventListener("click", () => {
+      intro.classList.remove("active");
+      setTimeout(() => {
+        intro.style.display = "none";
+        invitation.style.display = "block";
+        setTimeout(() => invitation.classList.add("active"), 100);
+      }, 600);
+    });
+
+    // Khi click "XÁC NHẬN", chuyển sang lời cảm ơn
+    confirmBtn.addEventListener("click", showThankYou);
+
+    function showThankYou() {
+      invitation.classList.remove("active");
+      setTimeout(() => {
+        invitation.style.display = "none";
+        thankyou.style.display = "block";
+        setTimeout(() => thankyou.classList.add("active"), 100);
+        createPetals();
+      }, 600);
+    }
+
+    function createPetals() {
+      for (let i = 0; i < 20; i++) {
+        const petal = document.createElement("div");
+        petal.classList.add("petal");
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDelay = Math.random() * 3 + "s";
+        petal.style.animationDuration = 5 + Math.random() * 3 + "s";
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 8000);
+      }
+    }
+  </script>
+</body>
+</html>
